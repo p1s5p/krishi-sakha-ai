@@ -1,0 +1,132 @@
+🚀 Starting Krishi Sakha AI Backend...
+📂 Entry point: C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\dist\src\main.js
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrismaModule dependencies initialized[39m[38;5;3m +122ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPassportModule dependencies initialized[39m[38;5;3m +5ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +46ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiscoveryModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mGeminiModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mScheduleModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mSettingsModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDealersModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mLearningModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMarketModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIntelligenceModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWeatherModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdvisoryModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mNotificationsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAdminModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mCropsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mKnowledgeModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mWhatsappModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mDiseasePestModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mFertilizerModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mProductsModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mChatModule dependencies initialized[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mVoiceModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAppController {/}:[39m[38;5;3m +7ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/, GET} route[39m[38;5;3m +6ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdvisoryController {/api/advisory}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/advisory/crop, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDiseasePestController {/api/disease-pest}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest/diagnose, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest/crop/:cropId, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/disease-pest/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mFertilizerController {/api/fertilizer}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/fertilizer/recommend, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/fertilizer, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/fertilizer, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/fertilizer/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/fertilizer/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMarketController {/api/market}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/market/insights, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mWeatherController {/api/weather}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/weather/insights, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mNotificationsController {/api/notifications}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/alerts, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/notifications/send, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAdminController {/api/admin}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/dashboard, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/chats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/users/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/admin/all-chats, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/api/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/admin/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/register, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/login, POST} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/auth/profile, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mCropsController {/api/crops}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/crops, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/crops, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/crops/:id, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/crops/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/crops/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mKnowledgeController {/api/knowledge}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/knowledge, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/knowledge, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/knowledge/url, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/knowledge/upload, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/knowledge/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mSettingsController {/api/settings}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/settings, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mProductsController {/api/products}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products/recommendations, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products/:id, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products/bulk, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/products/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mChatController {/api/chat}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/chat/message, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/chat/webhook, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/chat/webhook, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mVoiceController {/api/voice}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/voice/process, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/voice/tts, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mDealersController {/api/dealers}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dealers/nearby, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dealers, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dealers, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dealers/:id, PATCH} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/dealers/:id, DELETE} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mLearningController {/api/learning}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/learning/click, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/learning/outcome, POST} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/learning/analytics, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mIntelligenceController {/api/intelligence}:[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/intelligence/business, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/intelligence/regional, GET} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/intelligence/trigger, POST} route[39m[38;5;3m +5ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mWhatsappController {/api/whatsapp}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/whatsapp/webhook, GET} route[39m[38;5;3m +0ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:23 pm [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/api/whatsapp/webhook, POST} route[39m[38;5;3m +1ms[39m
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+✅ Database connected
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:28 pm [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +4918ms[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:28 pm [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32m✅ Modules initialized[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:28 pm [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32m✅ API routes loaded[39m
+[32m[Nest] 20308  - [39m16/05/2026, 12:20:28 pm [32m    LOG[39m [38;5;3m[Bootstrap] [39m[32m🚀 Server started on port 3001[39m
+[KnowledgeService] Received file: à¤à¤à¤¬à¤¾ faq.pdf, mimetype: application/pdf, size: 126705
+[KnowledgeService] Parsing PDF with new API...
+[KnowledgeService] PDF parsed successfully, content length: 10524

@@ -1,0 +1,32 @@
+Error generating embedding: GoogleGenerativeAIFetchError: [GoogleGenerativeAI Error]: Error fetching from https://generativelanguage.googleapis.com/v1beta/models/text-embedding-004:embedContent: [404 Not Found] models/text-embedding-004 is not found for API version v1beta, or is not supported for embedContent. Call ModelService.ListModels to see the list of available models and their supported methods.
+    at handleResponseNotOk (C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\node_modules\@google\generative-ai\dist\index.js:434:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async makeRequest (C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\node_modules\@google\generative-ai\dist\index.js:403:9)
+    at async embedContent (C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\node_modules\@google\generative-ai\dist\index.js:1315:22)
+    at async GeminiService.generateEmbedding (C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\dist\src\gemini\gemini.service.js:107:28)
+    at async KnowledgeService.addChunk (C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\dist\src\knowledge\knowledge.service.js:63:27) {
+  status: 404,
+  statusText: 'Not Found',
+  errorDetails: undefined
+}
+[KnowledgeService] Database error, falling back to non-vector storage: 
+Invalid `prisma.$executeRaw()` invocation:
+
+
+Raw query failed. Code: `22021`. Message: `ERROR: invalid byte sequence for encoding "UTF8": 0x00`
+[31m[Nest] 20308  - [39m16/05/2026, 12:23:04 pm [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mPrismaClientUnknownRequestError: 
+Invalid `this.prisma.knowledge_chunks.create()` invocation in
+C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\dist\src\knowledge\knowledge.service.js:74:49
+
+  71 }
+  72 catch (e) {
+  73     console.error('[KnowledgeService] Database error, falling back to non-vector storage:', e.message);
+→ 74     return this.prisma.knowledge_chunks.create(
+Error occurred during query execution:
+ConnectorError(ConnectorError { user_facing_error: None, kind: QueryError(PostgresError { code: "22021", message: "invalid byte sequence for encoding \"UTF8\": 0x00", severity: "ERROR", detail: None, column: None, hint: None }), transient: false })
+    at $n.handleRequestError [90m(C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\[39mnode_modules\[4m@prisma\client[24m\runtime\library.js:121:7505[90m)[39m
+    at $n.handleAndLogRequestError [90m(C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\[39mnode_modules\[4m@prisma\client[24m\runtime\library.js:121:6623[90m)[39m
+    at $n.request [90m(C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\[39mnode_modules\[4m@prisma\client[24m\runtime\library.js:121:6307[90m)[39m
+    at async l [90m(C:\Users\Lenovo\.gemini\antigravity\scratch\krishi-sakha-ai\backend\[39mnode_modules\[4m@prisma\client[24m\runtime\library.js:130:9633[90m)[39m {
+  clientVersion: [32m'5.22.0'[39m
+}

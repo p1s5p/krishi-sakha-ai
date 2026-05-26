@@ -1,0 +1,522 @@
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+datasource db {
+  provider   = "postgresql"
+  url        = env("DATABASE_URL")
+  directUrl  = env("DIRECT_URL")
+  extensions = [vector]
+}
+
+model users {
+  id                     Int       @id @default(autoincrement())
+  name                   String?   @db.VarChar(255)
+  email                  String?   @unique @db.VarChar(255)
+  password               String?   @db.VarChar(255)
+  phone_number           String?   @unique @db.VarChar(50)
+  language               String?   @default("en") @db.VarChar(10)
+  location               String?   @db.VarChar(255)
+  role                   String?   @default("user") @db.VarChar(20)
+  latitude               Float?
+  longitude              Float?
+  password_reset_token   String?   @db.VarChar(255)
+  password_reset_expires DateTime? @db.Timestamp(6)
+  fcm_token              String?   @db.Text
+  created_at             DateTime? @default(now()) @db.Timestamp(6)
+  updated_at             DateTime? @default(now()) @updatedAt @db.Timestamp(6)
+  chats           chats[]
+  farmer_profiles farmer_profiles?
+
+  @@index([location])
+  @@index([password_reset_token])
+}
+
+model chats {
+  id         Int       @id @default(autoincrement())
+  user_id    Int?
+  message    String
+  response   String
+  created_at DateTime? @default(now()) @db.Timestamp(6)
+  users      users?    @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@index([user_id])
+  @@index([created_at])
+}
+
+model crops {
+  id            Int             @id @default(autoincrement())
+  name          String          @db.VarChar(255)
+  season        String?         @db.VarChar(100)
+  soil_type     String?         @db.VarChar(100)
+  planting_guide String?
+  diseases      diseases[]
+  market_prices market_prices[]
+  products      products[]
+  product_mappings product_mappings[]
+
+  @@index([name])
+}
+
+model diseases {
+  id        Int     @id @default(autoincrement())
+  crop_id   Int?
+  name      String  @db.VarChar(255)
+  symptoms  String?
+  treatment String?
+  crops     crops?  @relation(fields: [crop_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  product_mappings product_mappings[]
+}
+
+model fertilizers {
+  id                       Int     @id @default(autoincrement())
+  name                     String  @db.VarChar(255)
+  type                     String? @db.VarChar(100)
+  suitable_for             String?
+  application_instructions String?
+}
+
+model market_prices {
+  id                Int       @id @default(autoincrement())
+  crop_id           Int?
+  market_location   String?   @db.VarChar(255)
+  price_per_quintal Decimal?  @db.Decimal(10, 2)
+  date_recorded     DateTime? @default(dbgenerated("CURRENT_DATE")) @db.Date
+  crops             crops?    @relation(fields: [crop_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+}
+
+model knowledge_chunks {
+  id               Int       @id @default(autoincrement())
+  topic            String?   @db.VarChar(255)
+  reference_id     Int?
+  content          String
+  embedding        Unsupported("vector(768)")?
+  embedding_status String?   @default("pending") @db.VarChar(50)
+  source_file      String?   @db.VarChar(255)
+  crop_name        String?   @db.VarChar(255)
+  language         String?   @default("en") @db.VarChar(10)
+  chunk_index      Int?
+  created_at       DateTime? @default(now()) @db.Timestamp(6)
+
+  @@index([topic])
+  @@index([embedding_status])
+  @@index([language])
+}
+
+model settings {
+  id    Int    @id @default(autoincrement())
+  key   String @unique @db.VarChar(100)
+  value String @db.Text
+}
+
+model products {
+  id                Int                @id @default(autoincrement())
+  name              String             @db.VarChar(255)
+  category          String             @db.VarChar(100) // seed, fertilizer, pesticide, tool
+  image_url         String?            @db.Text
+  price             Decimal?           @db.Decimal(10, 2)
+  short_description String?            @db.VarChar(255)
+  description       String?            @db.Text
+  buy_link          String?            @db.Text
+  dosage            String?            @db.VarChar(255)
+  brand             String?            @db.VarChar(100)
+  location          String?            @db.VarChar(255)
+  behavior_score    Float              @default(0.0)
+  is_sponsored      Boolean            @default(false)
+  sponsored_by_id   Int?               // FK to business_accounts
+  embedding         Unsupported("vector(768)")?
+  created_at        DateTime?          @default(now()) @db.Timestamp(6)
+  crop_id           Int?
+  crops             crops?             @relation(fields: [crop_id], references: [id])
+  product_mappings  product_mappings[]
+  dealer_products   dealer_products[]
+  interactions      product_interactions[]
+
+  @@index([category])
+  @@index([brand])
+  @@index([location])
+}
+
+model user_interactions {
+  id                Int      @id @default(autoincrement())
+  user_id           Int
+  query             String   @db.Text
+  intent            String?  @db.VarChar(50)
+  location          String?  @db.VarChar(255)
+  crop_name         String?  @db.VarChar(255)
+  timestamp         DateTime @default(now())
+
+  @@index([user_id])
+  @@index([intent])
+  @@index([location])
+  @@index([timestamp])
+}
+
+model region_insights {
+  id            Int      @id @default(autoincrement())
+  region        String   @db.VarChar(255) // village/district/state
+  crop_name     String?  @db.VarChar(255)
+  disease_name  String?  @db.VarChar(255)
+  demand_score  Float?   @default(0.0)
+  trend_score   Float?   @default(0.0)
+  ai_summary    String?  @db.Text
+  timestamp     DateTime @default(now())
+
+  @@index([region])
+  @@index([timestamp])
+}
+
+model aggregated_metrics {
+  id                Int      @id @default(autoincrement())
+  region            String   @db.VarChar(255)
+  metric_type       String   @db.VarChar(50) // crop_trend, disease_spike, demand
+  metric_key        String   @db.VarChar(255)
+  value             Float
+  confidence_score  Float?
+  timestamp         DateTime @default(now())
+
+  @@index([region])
+  @@index([metric_type])
+  @@index([timestamp])
+}
+
+model product_interactions {
+  id                Int      @id @default(autoincrement())
+  product_id        Int
+  user_id           Int
+  clicked           Boolean  @default(false)
+  ignored           Boolean  @default(false)
+  position          Int?
+  timestamp         DateTime @default(now())
+  product           products @relation(fields: [product_id], references: [id])
+}
+
+model outcomes {
+  id                Int      @id @default(autoincrement())
+  user_id           Int
+  product_id        Int
+  lead_generated    Boolean  @default(false)
+  conversion_status String   @default("pending")
+  timestamp         DateTime @default(now())
+}
+
+model dealers {
+  id                Int      @id @default(autoincrement())
+  shop_name         String   @db.VarChar(255)
+  owner_name        String?  @db.VarChar(255)
+  phone             String?  @db.VarChar(20)
+  address           String?  @db.Text
+  latitude          Decimal? @db.Decimal(10, 8)
+  longitude         Decimal? @db.Decimal(11, 8)
+  district          String?  @db.VarChar(100)
+  is_active         Boolean  @default(true)
+  is_premium        Boolean  @default(false)
+  business_id       Int?               // FK to business_accounts (if dealer has a business account)
+  featured_until    DateTime?          // Premium placement expiry
+  created_at        DateTime @default(now()) @db.Timestamp(6)
+  dealer_products   dealer_products[]
+
+  @@index([shop_name])
+  @@index([district])
+  @@index([is_active])
+}
+
+model dealer_products {
+  id                Int      @id @default(autoincrement())
+  dealer_id         Int
+  product_id        Int
+  stock_status      String   @default("available") // available, low, out_of_stock
+  dealers           dealers  @relation(fields: [dealer_id], references: [id])
+  products          products @relation(fields: [product_id], references: [id])
+}
+
+model product_mappings {
+  id         Int       @id @default(autoincrement())
+  crop_id    Int?
+  disease_id Int?
+  product_id Int
+  crops      crops?    @relation(fields: [crop_id], references: [id])
+  diseases   diseases? @relation(fields: [disease_id], references: [id])
+  products   products  @relation(fields: [product_id], references: [id], onDelete: Cascade)
+}
+
+
+model farmer_profiles {
+  id                       Int      @id @default(autoincrement())
+  user_id                  Int      @unique
+  land_size                String?  @db.VarChar(50)
+  soil_type                String?  @db.VarChar(100)
+  irrigation_type          String?  @db.VarChar(100)
+  preferred_language       String?  @db.VarChar(50)
+  village                  String?  @db.VarChar(100)
+  district                 String?  @db.VarChar(100)
+  state                    String?  @db.VarChar(100)
+  notification_preferences Json?
+  farming_type             String?  @db.VarChar(100)
+  current_crops            String?  @db.Text
+  users                    users    @relation(fields: [user_id], references: [id], onDelete: Cascade)
+}
+
+model geo_locations {
+  id               Int                @id @default(autoincrement())
+  latitude         Float
+  longitude        Float
+  village          String?            @db.VarChar(255)
+  district         String?            @db.VarChar(255)
+  state            String?            @db.VarChar(255)
+  soil_profiles    soil_profiles[]
+  climate_profiles climate_profiles[]
+
+  @@index([latitude, longitude])
+  @@index([district])
+}
+
+model soil_profiles {
+  id             Int           @id @default(autoincrement())
+  geo_id         Int
+  soil_type      String        @db.VarChar(255)
+  ph_level       Float
+  nutrient_score Float?        @default(0.0)
+  fertility      String?       @db.VarChar(255)
+  geo_locations  geo_locations @relation(fields: [geo_id], references: [id], onDelete: Cascade)
+}
+
+model climate_profiles {
+  id              Int           @id @default(autoincrement())
+  geo_id          Int
+  climate_zone    String        @db.VarChar(255)
+  rainfall        Float
+  avg_temperature Float
+  humidity        Float
+  geo_locations   geo_locations @relation(fields: [geo_id], references: [id], onDelete: Cascade)
+}
+
+// ─── Business / Monetisation Layer ──────────────────────────────────────────
+
+model business_accounts {
+  id                     Int              @id @default(autoincrement())
+  company_name           String           @db.VarChar(255)
+  email                  String           @unique @db.VarChar(255)
+  password               String           @db.VarChar(255)
+  phone                  String?          @db.VarChar(30)
+  category               String           @db.VarChar(100) // fertilizer_brand, seed_company, pesticide, dealer, advisor, manufacturer
+  district               String?          @db.VarChar(100)
+  state                  String?          @db.VarChar(100)
+  plan                   String           @default("free") @db.VarChar(50) // free, basic, premium, enterprise
+  is_verified            Boolean          @default(false)
+  is_active              Boolean          @default(true)
+  logo_url               String?          @db.Text
+  website                String?          @db.VarChar(255)
+  password_reset_token   String?          @db.VarChar(255)
+  password_reset_expires DateTime?        @db.Timestamp(6)
+  created_at             DateTime         @default(now()) @db.Timestamp(6)
+  campaigns      campaigns[]
+  leads          leads[]
+  subscriptions  subscriptions[]
+  usage_tracking usage_tracking?
+  payments       payments[]
+  api_keys       api_keys[]
+  api_usage      api_usage[]
+  profile        business_profiles?
+
+  @@index([email])
+  @@index([category])
+  @@index([district])
+  @@index([plan])
+  @@index([password_reset_token])
+}
+
+model campaigns {
+  id              Int               @id @default(autoincrement())
+  business_id     Int
+  title           String            @db.VarChar(255)
+  target_district String?           @db.VarChar(100)
+  target_crop     String?           @db.VarChar(100)
+  message         String            @db.Text
+  delivery_mode   String            @default("sponsored") @db.VarChar(50) // sponsored, whatsapp_broadcast — set by admin
+  status          String            @default("draft") @db.VarChar(30) // draft, active, paused, ended
+  impressions     Int               @default(0)
+  clicks          Int               @default(0)
+  budget          Decimal?          @db.Decimal(10, 2)
+  start_date      DateTime?
+  end_date        DateTime?
+  created_at      DateTime          @default(now()) @db.Timestamp(6)
+  business        business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([target_district])
+  @@index([target_crop])
+}
+
+model leads {
+  id              Int               @id @default(autoincrement())
+  business_id     Int
+  farmer_name     String?           @db.VarChar(255)
+  farmer_phone    String?           @db.VarChar(30)
+  farmer_district String?           @db.VarChar(100)
+  crop_interest   String?           @db.VarChar(255)
+  source          String?           @db.VarChar(50) // chat, dealer_page, product_page, campaign
+  campaign_id     Int?
+  product_id      Int?
+  dealer_id       Int?
+  status          String            @default("new") @db.VarChar(30) // new, contacted, converted, lost
+  notes           String?           @db.Text
+  created_at      DateTime          @default(now()) @db.Timestamp(6)
+  business        business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([farmer_district])
+  @@index([created_at])
+}
+
+model subscriptions {
+  id               Int                 @id @default(autoincrement())
+  business_id      Int
+  plan             String              @db.VarChar(50) // basic, premium, enterprise
+  plan_id          Int?
+  price            Decimal             @db.Decimal(10, 2)
+  billing_cycle    String              @default("monthly") @db.VarChar(20)
+  status           String              @default("active") @db.VarChar(30) // active, cancelled, expired
+  instamojo_ref    String?             @db.VarChar(255) // payment reference ID
+  razorpay_order_id String?            @db.VarChar(255)
+  razorpay_payment_id String?          @db.VarChar(255)
+  auto_renew       Boolean             @default(true)
+  start_date       DateTime            @default(now()) @db.Timestamp(6)
+  end_date         DateTime?
+  created_at       DateTime            @default(now()) @db.Timestamp(6)
+  business         business_accounts   @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  plan_relation    subscription_plans? @relation(fields: [plan_id], references: [id])
+
+  @@index([business_id])
+  @@index([status])
+}
+
+model subscription_plans {
+  id              Int             @id @default(autoincrement())
+  name            String          @unique @db.VarChar(100) // "Starter", "Growth", "Enterprise"
+  price           Decimal         @db.Decimal(10, 2) // 999.00, 2999.00, 9999.00
+  leads_limit     Int             // -1 for unlimited
+  campaigns_limit Int             // -1 for unlimited
+  features        Json            // JSON array or object listing key-value permissions
+  created_at      DateTime        @default(now()) @db.Timestamp(6)
+  subscriptions   subscriptions[]
+}
+
+model usage_tracking {
+  id                 Int               @id @default(autoincrement())
+  business_id        Int               @unique
+  leads_used         Int               @default(0)
+  campaigns_used     Int               @default(0)
+  broadcasts_used    Int               @default(0)
+  api_requests_used  Int               @default(0)
+  api_requests_limit Int               @default(0)
+  last_reset         DateTime          @default(now()) @db.Timestamp(6)
+  business           business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+}
+
+model payments {
+  id               Int               @id @default(autoincrement())
+  business_id      Int
+  amount           Decimal           @db.Decimal(10, 2)
+  currency         String            @default("INR") @db.VarChar(10)
+  status           String            @db.VarChar(50) // "pending", "completed", "failed"
+  payment_method   String?           @db.VarChar(50) // "razorpay", "instamojo", "manual"
+  gateway_ref_id   String?           @db.VarChar(255) // order_id or payment_id or reference
+  billing_period   String?           @db.VarChar(50) // e.g. "May 2026"
+  created_at       DateTime          @default(now()) @db.Timestamp(6)
+  business         business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([status])
+  @@index([gateway_ref_id])
+}
+
+model api_keys {
+  id           Int               @id @default(autoincrement())
+  business_id  Int
+  api_key      String            @unique @db.VarChar(255)
+  key_name     String?           @db.VarChar(100)
+  masked_key   String?           @db.VarChar(50)
+  plan         String            @default("enterprise") @db.VarChar(50)
+  status       String            @default("active") @db.VarChar(30)
+  created_at   DateTime          @default(now()) @db.Timestamp(6)
+  last_used_at DateTime?         @db.Timestamp(6)
+  business     business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([api_key])
+}
+
+model api_usage {
+  id          Int               @id @default(autoincrement())
+  business_id Int
+  endpoint    String            @db.VarChar(255)
+  timestamp   DateTime          @default(now()) @db.Timestamp(6)
+  latency     Int
+  status_code Int
+  error       String?           @db.Text
+  business    business_accounts @relation(fields: [business_id], references: [id], onDelete: Cascade)
+
+  @@index([business_id])
+  @@index([timestamp])
+}
+
+// ─── Agribusiness Profile Management Tables ──────────────────────────────────
+
+model business_profiles {
+  id                  Int                 @id @default(autoincrement())
+  business_id         Int                 @unique
+  business_type       String              @db.VarChar(100) // Dealer, Agribusiness, Manufacturer, Advisor, Distributor
+  company_name        String              @db.VarChar(255)
+  description         String?             @db.Text
+  logo_url            String?             @db.Text
+  phone               String?             @db.VarChar(50)
+  email               String?             @db.VarChar(255)
+  website             String?             @db.VarChar(255)
+  gst_number          String?             @db.VarChar(50)
+  verification_status String              @default("pending") @db.VarChar(30) // pending, verified, rejected
+  created_at          DateTime            @default(now()) @db.Timestamp(6)
+  updated_at          DateTime            @default(now()) @updatedAt @db.Timestamp(6)
+
+  business_account    business_accounts   @relation(fields: [business_id], references: [id], onDelete: Cascade)
+  coverage            business_coverage[]
+  targeting           business_targeting?
+  products            business_products[]
+}
+
+model business_coverage {
+  id          Int               @id @default(autoincrement())
+  business_id Int
+  district    String            @db.VarChar(100)
+  taluka      String?           @db.VarChar(100)
+
+  business_profile business_profiles @relation(fields: [business_id], references: [business_id], onDelete: Cascade)
+}
+
+model business_targeting {
+  id             Int               @id @default(autoincrement())
+  business_id    Int               @unique
+  crops          Json?             // Array of targeted crops (e.g. ["Sugarcane", "Rice"])
+  districts      Json?             // Array of targeted districts (e.g. ["Kolhapur", "Sangli"])
+  seasonal_focus String?           @db.VarChar(255)
+
+  business_profile business_profiles @relation(fields: [business_id], references: [business_id], onDelete: Cascade)
+}
+
+model business_products {
+  id           Int               @id @default(autoincrement())
+  business_id  Int
+  product_id   Int?              // Optional reference to a global product
+  product_name String            @db.VarChar(255)
+  category     String            @db.VarChar(100)
+  description  String?           @db.Text
+  crops        String?           @db.Text // Suitable crops
+  image_url    String?           @db.Text
+  price        Decimal?          @db.Decimal(10, 2)
+  product_data Json?             // Flexible metadata
+
+  business_profile business_profiles @relation(fields: [business_id], references: [business_id], onDelete: Cascade)
+}
